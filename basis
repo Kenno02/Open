@@ -1,0 +1,36 @@
+<#
+#Taskbar Links
+    #$RegPath = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    #Set-ItemProperty -Path $RegPath -Name TaskbarAl -Value 0
+
+
+#BG 
+    #$RegPath = "HKCU:Control Panel\Colors"
+    #Set-ItemProperty -Path $RegPath -Name Background -Value "0 99 177"
+    #$RegPath = "HKCU:Control Panel\Desktop"
+    #Set-ItemProperty -Path $RegPath -Name Wallpaper -Value ''
+    #Computer\HKEY_CURRENT_USER\Control Panel\Colors
+    #0 99 177
+
+
+#Stop Explorer & Logoff
+    #Get-Process Explorer | Stop-Process
+    #logoff.exe
+    #Start-Process Explorer
+
+#Task search bar remove
+    #$RegPath = "HKCU:Software\Microsoft\Windows\CurrentVersion\Search"
+    #Set-ItemProperty -Path $RegPath -Name SearchboxTaskbarMode -Value 0
+#>
+
+#Remove
+if (-not (test-path -path "C:\Windows\System32\WindowsPowerShell\v1.0\powershell2.exe"))
+{copy-item -path "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -Destination "C:\Windows\System32\WindowsPowerShell\v1.0\powershell2.exe"}
+
+Start-Process "C:\Windows\System32\WindowsPowerShell\v1.0\powershell2.exe" -ArgumentList '-command', 'New-ItemProperty -Path "HKCU:\\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarDa" -Value 0 -force'
+
+Start-Sleep 3
+remove-item -Path "C:\Windows\System32\WindowsPowerShell\v1.0\powershell2.exe"
+
+#Telnet + Druck-Service
+Enable-WindowsOptionalFeature -Online -FeatureName "TelnetClient" | Enable-WindowsOptionalFeature -Online -FeatureName "Printing-Foundation-LPDPrintService"| Enable-WindowsOptionalFeature -Online -FeatureName "Printing-Foundation-LPRPortMonitor" -norestart
